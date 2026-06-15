@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Let's Not and Say We Did Demo</title>
+    <meta name="description" content="Demo of the Let's Not guided questionnaire component.">
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #fafafa;
+        color: #171717;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+
+      main {
+        width: min(100%, 680px);
+      }
+
+      h1 {
+        margin: 0 0 24px;
+        font-size: clamp(2rem, 8vw, 4.5rem);
+        line-height: 0.94;
+        letter-spacing: 0;
+      }
+
+      .lets-not-step,
+      .lets-not-complete,
+      .lets-not-status {
+        background: #ffffff;
+        border: 1px solid #dedede;
+        border-radius: 8px;
+        box-shadow: 0 18px 60px rgb(0 0 0 / 8%);
+        padding: 24px;
+      }
+
+      .lets-not-step h2,
+      .lets-not-complete h2 {
+        margin: 0 0 14px;
+        font-size: 1.45rem;
+      }
+
+      .lets-not-help {
+        color: #555555;
+        margin: 0 0 18px;
+      }
+
+      .lets-not-body {
+        display: grid;
+        gap: 14px;
+      }
+
+      .lets-not-field {
+        display: grid;
+        gap: 8px;
+        margin-bottom: 16px;
+        font-weight: 700;
+      }
+
+      .lets-not-field-hidden-label > span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+      }
+
+      input,
+      textarea,
+      select,
+      button {
+        width: 100%;
+        box-sizing: border-box;
+        border-radius: 8px;
+        border: 1px solid #b9b9b9;
+        font: inherit;
+        padding: 12px 14px;
+      }
+
+      button {
+        margin-top: 12px;
+        border: 0;
+        background: #171717;
+        color: white;
+        font-weight: 800;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>We don't wanna chat. We wanna get it straight.</h1>
+      <div id="questionnaire"></div>
+    </main>
+
+    <script type="module">
+      import { createStaticAgent, mountLetsNotQuestionnaire } from "../src/index.js";
+
+      const agent = createStaticAgent([
+        {
+          type: "question",
+          id: "site_goal",
+          questionType: "choice",
+          prompt: "What is the page supposed to make true?",
+          options: [
+            { value: "bookings", label: "More bookings" },
+            { value: "credibility", label: "More trust" },
+            { value: "clarity", label: "Less confusion" }
+          ]
+        },
+        {
+          type: "form",
+          id: "handoff",
+          prompt: "Give me the last pieces.",
+          fields: [
+            { id: "business_name", label: "Business name", required: true },
+            { id: "best_contact", label: "Best contact email", inputType: "email", required: true },
+            { id: "deadline", label: "Real deadline", inputType: "text" }
+          ]
+        },
+        {
+          type: "complete",
+          summary: "Enough. The tool has the structure it needs."
+        }
+      ]);
+
+      mountLetsNotQuestionnaire(document.querySelector("#questionnaire"), {
+        agent,
+        limit: 5,
+        leadingQuestions: [
+          {
+            id: "starting_point",
+            prompt: "What are we trying to understand first?"
+          }
+        ]
+      });
+    </script>
+  </body>
+</html>

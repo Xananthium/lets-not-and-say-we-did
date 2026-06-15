@@ -1,0 +1,22 @@
+{
+  "name": "lets-not-and-say-we-did",
+  "version": "0.1.0",
+  "description": "A no-chat guided questionnaire shell for agent-generated question and form JSON.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./core": "./src/core.js"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "questionnaire",
+    "survey",
+    "forms",
+    "agent",
+    "wizard"
+  ],
+  "license": "MIT"
+}
