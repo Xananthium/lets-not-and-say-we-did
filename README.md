@@ -137,6 +137,13 @@ Then visit `http://localhost:8080/examples/basic.html`.
 npm test
 ```
 
+That runs the Node unit tests and a Playwright browser test against
+`examples/basic.html`. To run only the browser proof:
+
+```bash
+npm run test:e2e
+```
+
 ## License
 
 MIT.
